@@ -1,0 +1,69 @@
+'use client';
+
+import { useState } from 'react';
+import Header from '@/components/header';
+import Filters from '@/components/filters';
+import MetricsCards from '@/components/metrics-cards';
+import MapView from '@/components/map-view';
+import Charts from '@/components/charts';
+import DataTable from '@/components/data-table';
+
+export default function Dashboard() {
+  const [selectedState, setSelectedState] = useState('Karnataka');
+  const [selectedDistrict, setSelectedDistrict] = useState('Bengaluru Urban');
+  const [showChoropleth, setShowChoropleth] = useState(true);
+  const [showBanks, setShowBanks] = useState(true);
+  const [frictionMetric, setFrictionMetric] = useState('Aggregate_Banking_Friction');
+  const [colorScale, setColorScale] = useState('YlOrRd');
+  const [boundaryMargin, setBoundaryMargin] = useState(0.05);
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Header />
+      
+      <main className="p-6 space-y-6">
+        {/* Filters Section */}
+        <Filters
+          selectedState={selectedState}
+          selectedDistrict={selectedDistrict}
+          showChoropleth={showChoropleth}
+          showBanks={showBanks}
+          frictionMetric={frictionMetric}
+          colorScale={colorScale}
+          boundaryMargin={boundaryMargin}
+          onStateChange={setSelectedState}
+          onDistrictChange={setSelectedDistrict}
+          onShowChoropethChange={setShowChoropleth}
+          onShowBanksChange={setShowBanks}
+          onFrictionMetricChange={setFrictionMetric}
+          onColorScaleChange={setColorScale}
+          onBoundaryMarginChange={setBoundaryMargin}
+        />
+
+        {/* Metrics Cards */}
+        <MetricsCards />
+
+        {/* Map and Charts Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Map */}
+          <div className="lg:col-span-2">
+            <MapView
+              state={selectedState}
+              district={selectedDistrict}
+              showChoropleth={showChoropleth}
+              showBanks={showBanks}
+            />
+          </div>
+
+          {/* Charts */}
+          <div>
+            <Charts frictionMetric={frictionMetric} />
+          </div>
+        </div>
+
+        {/* Data Table */}
+        <DataTable />
+      </main>
+    </div>
+  );
+}
